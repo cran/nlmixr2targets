@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Initial conditions cheatsheet</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Initial conditions cheatsheet</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(nlmixr2targets)</span></code></pre></div>
+<div id="two-forms-accepted-inside-nlmixr2targets" class="section level1">
+<h1>Two forms accepted inside <code>nlmixr2targets</code></h1>
+<p>The native nlmixr2 DSL syntax for a compartment initial value is
+<code>cmt(0) &lt;- value</code> inside a <code>model({...})</code>
+block. Inside <code>tar_nlmixr()</code> and
+<code>tar_nlmixr_multimodel()</code> you may also write
+<code>cmt(initial) &lt;- value</code>, which
+<strong><code>nlmixr2targets</code> translates back to
+<code>cmt(0) &lt;- value</code> before nlmixr2 ever sees the
+model</strong>. The <code>cmt(initial)</code> form is a workaround that
+exists only for use through <code>nlmixr2targets</code>; it is
+<strong>not</strong> a form that nlmixr2 itself understands, so it will
+fail if you call <code>nlmixr2est::nlmixr()</code> directly on a model
+that still contains <code>cmt(initial)</code>.</p>
+<p>Both forms below produce the same fit when routed through
+<code>tar_nlmixr()</code>:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Form 1: native nlmixr2 DSL syntax (works in nlmixr2 directly and</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co"># inside nlmixr2targets)</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="fu">model</span>({</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  d <span class="sc">/</span> <span class="fu">dt</span>(central) <span class="ot">&lt;-</span> <span class="sc">-</span>kel <span class="sc">*</span> central</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>  <span class="fu">central</span>(<span class="dv">0</span>) <span class="ot">&lt;-</span> <span class="dv">0</span>          <span class="co"># initial value at time 0</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>  cp <span class="ot">&lt;-</span> central <span class="sc">/</span> vc</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>  cp <span class="sc">~</span> <span class="fu">add</span>(cpaddSd)</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>})</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co"># Form 2: `cmt(initial) &lt;- value` -- a `nlmixr2targets`-only</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co"># workaround. Use this only when something prevents the natural</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co"># `central(0) &lt;- 0` form from being walked by `targets` (see the</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co"># &quot;Known limitation&quot; section below). `nlmixr2targets` rewrites this</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co"># back to `central(0) &lt;- 0` before passing the model to nlmixr2.</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="fu">model</span>({</span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a>  d <span class="sc">/</span> <span class="fu">dt</span>(central) <span class="ot">&lt;-</span> <span class="sc">-</span>kel <span class="sc">*</span> central</span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a>  <span class="co"># nlmixr2targets-only; not understood by bare nlmixr2</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a>  <span class="fu">central</span>(initial) <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a>  cp <span class="ot">&lt;-</span> central <span class="sc">/</span> vc</span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a>  cp <span class="sc">~</span> <span class="fu">add</span>(cpaddSd)</span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a>})</span></code></pre></div>
+</div>
+<div id="what-tar_nlmixr-does-behind-the-scenes" class="section level1">
+<h1>What <code>tar_nlmixr()</code> does behind the scenes</h1>
+<p><code>targets</code> walks every function in the user’s environment
+with <code>codetools::findGlobals()</code> and rejects replacement-style
+assignments whose target is not a symbol – which is exactly what
+<code>central(0) &lt;- 0</code> looks like. To allow the natural DSL
+syntax, <code>tar_nlmixr()</code> walks the captured <code>object</code>
+expression at construction time and rewrites every
+<code>cmt(0) &lt;- value</code> inside <code>model({...})</code> to
+<code>cmt(initial) &lt;- value</code>. The rewrite is reversed at
+runtime before the model is handed to nlmixr2, so the fit you get is
+identical.</p>
+<p>The rewrite mutates the function binding <strong>in place</strong> in
+the environment where it was found, so if you later print</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">body</span>(my_model)</span></code></pre></div>
+<p>at the REPL after calling <code>tar_nlmixr()</code>, you will see
+<code>central(initial) &lt;- 0</code> rather than the originally-typed
+<code>central(0) &lt;- 0</code>. This is the only user-visible side
+effect.</p>
+</div>
+<div id="pipe-forms" class="section level1">
+<h1>Pipe forms</h1>
+<p>Both pipe forms below also work, including with
+<code>cmt(0)</code>:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">tar_nlmixr</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="at">name =</span> m1,</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="at">object =</span> pheno <span class="sc">|&gt;</span> <span class="fu">model</span>({</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>    <span class="fu">central</span>(<span class="dv">0</span>) <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  }, <span class="at">append =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  <span class="at">data  =</span> nlmixr2data<span class="sc">::</span>pheno_sd,</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  <span class="at">est   =</span> <span class="st">&quot;saem&quot;</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>)</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="fu">tar_nlmixr</span>(</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>  <span class="at">name =</span> m2,</span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>  <span class="at">object =</span> pheno <span class="sc">|&gt;</span> <span class="fu">ini</span>(<span class="at">cpaddSd =</span> <span class="fl">0.3</span>),</span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a>  <span class="at">data  =</span> nlmixr2data<span class="sc">::</span>pheno_sd,</span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a>  <span class="at">est   =</span> <span class="st">&quot;saem&quot;</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a>)</span></code></pre></div>
+<p>A runtime delayed-eval wrapper restores <code>cmt(0)</code> before
+nlmixr2’s pipe handlers see the parsed body.</p>
+</div>
+<div id="known-limitation-env-functions-never-routed-through-tar_nlmixr" class="section level1">
+<h1>Known limitation: env functions never routed through
+<code>tar_nlmixr()</code></h1>
+<p><code>targets</code> walks <strong>every</strong> function in the
+analysed environment, not just the ones referenced by a target. If you
+define</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>sketch <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="fu">ini</span>({</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>    a <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  })</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="fu">model</span>({</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>    <span class="fu">central</span>(<span class="dv">0</span>) <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  })</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>}</span></code></pre></div>
+<p>in the same environment but never pass <code>sketch</code> to
+<code>tar_nlmixr()</code>, <code>targets</code>’ static analysis will
+still try to walk its body and will report a
+<code>codetools::findGlobals()</code> error. The workaround is
+either:</p>
+<ul>
+<li>pass the function through <code>tar_nlmixr()</code> (the
+construction-time rewriter cleans it up), or</li>
+<li>write the manual <code>central(initial) &lt;- 0</code> form by hand.
+Because <code>cmt(initial)</code> is only meaningful when
+<code>nlmixr2targets</code> is the one parsing the model, a function
+written this way is <strong>not usable in a bare nlmixr2
+workflow</strong> – it only fits if it is routed through
+<code>tar_nlmixr()</code> / <code>tar_nlmixr_multimodel()</code>.</li>
+</ul>
+<p>This case is pinned by a test in
+<code>tests/testthat/test-tar_nlmixr.R</code>.</p>
+</div>
+<div id="summary" class="section level1">
+<h1>Summary</h1>
+<ul>
+<li><code>cmt(0) &lt;- value</code> is the native nlmixr2 DSL syntax.
+Prefer it.</li>
+<li><code>cmt(initial) &lt;- value</code> is a
+<code>nlmixr2targets</code>-only workaround: <code>nlmixr2targets</code>
+rewrites it back to <code>cmt(0) &lt;- value</code> before nlmixr2 sees
+the model. Bare nlmixr2 does <strong>not</strong> understand
+<code>cmt(initial)</code>; a model written that way only fits when
+routed through <code>tar_nlmixr()</code> /
+<code>tar_nlmixr_multimodel()</code>.</li>
+<li>Inside <code>tar_nlmixr()</code>, the package quietly rewrites
+<code>cmt(0)</code> forms in env to <code>cmt(initial)</code> (to
+survive <code>targets</code>’ static analysis) and back again at
+evaluation time.</li>
+<li>After <code>tar_nlmixr()</code>, <code>body(my_model)</code> will
+show the rewritten form; this is cosmetic and reversed at runtime.</li>
+<li>Pipe forms work too via a runtime wrapper.</li>
+<li>Functions in env that contain <code>cmt(0)</code> but are never
+routed through <code>tar_nlmixr()</code> need the manual
+<code>cmt(initial)</code> workaround – with the caveat that they then
+only fit through <code>nlmixr2targets</code>.</li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
